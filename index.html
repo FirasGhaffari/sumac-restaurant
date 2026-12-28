@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سُمّاق | مطبخ ومشاوي</title>
+<style>
+@font-face{font-family:v;src:url(body.woff2)}@font-face{font-family:r;src:url(title.woff2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{margin:0;background:#faf6ed;color:#221e19;font:16px v,Arial;--hot:#ff783e;--coal:#171714}
+button,input,textarea{font:inherit;color:inherit}button,a{cursor:pointer;transition:.2s}button{border:0;background:none;padding:0}a{text-decoration:none;color:inherit}
+.wrap{width:min(88%,1230px);margin:auto}.line,nav,.brand,.btn,.tabs,.controls{display:flex;align-items:center;gap:14px}.line{justify-content:space-between}
+header,footer{background:var(--coal);color:#fff9ed}header{position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff18}
+header .wrap{height:78px}.brand{font:40px r;gap:8px;padding-bottom:11px}.brand svg{width:34px;height:46px;margin-top:11px}
+nav{gap:40px;font-size:15px}nav a:hover,nav a.active,footer a:hover{color:var(--hot)}
+.btn,.tabs button{border-radius:40px;font-weight:650;padding:12px 24px;justify-content:center}
+.btn{background:var(--hot);color:#20160f;width:fit-content}.btn:hover{background:#ff965e;transform:translateY(-2px)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#bag{padding:9px 16px;gap:9px;font-size:15px}#count,.round{border-radius:50%;display:grid;place-items:center}
+#count{width:23px;height:23px;background:#211c17;color:white;font: bold 13px Arial}
+.hero{background:#141411;color:#fff8ea;position:relative;isolation:isolate;overflow:hidden}
+.hero>img,.hero:after{position:absolute;inset:0 auto 0 0;height:100%;width:69%;object-fit:cover;object-position:50% 54%;z-index:-2}
+.hero:after{content:'';width:100%;background:linear-gradient(90deg,#100d0922,transparent 26%,#14141155 46%,#141411f5 67%,#141411 79%),linear-gradient(0deg,#0a0806a8,transparent 30%);z-index:-1}
+.hero .wrap{height:clamp(485px,40vw,610px);display:flex;flex-direction:column;justify-content:center;align-items:start;position:relative;padding-bottom:12px}
+small{display:flex;align-items:center;gap:12px;color:#ff965f;font-weight:600;font-size:16px}small:before{content:'';width:37px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(60px,5.8vw,94px);line-height:1.18;margin:22px 0 28px;font-weight:850}
+em{display:block;color:var(--hot);font:1.1em/1.12 r;padding-bottom:.13em}
+.hero p{color:#eee6d9;font-size:18px;margin-bottom:26px}.hero .btn{gap:26px}
+.controls{position:absolute;bottom:31px;left:0;direction:ltr;gap:9px}
+.round{width:42px;height:42px;border:1px solid #ffffff77;background:#19171245}.round:hover{background:var(--hot);color:black}
+#caption{direction:rtl;font-size:15px;margin-left:10px;text-shadow:0 2px 5px black}
+section{padding:54px 0 72px}h2{font-size:39px;line-height:1.4;font-weight:850}h2 b{color:#dc5422}
+.tabs{gap:8px}.tabs button{border:1px solid #ded7cc;font-size:15px;padding:9px 21px}.tabs button:hover{border-color:#222}.tabs .on{background:#201e19;color:white}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:23px;margin-top:30px}
+article{background:#fffdf8;border:1px solid #ece4d9;border-radius:21px;overflow:hidden;display:flex;flex-direction:column}
+.photo{overflow:hidden;position:relative;aspect-ratio:1.36}article img{width:100%;height:100%;object-fit:cover;transition:.45s}article:hover img{transform:scale(1.05)}
+.tag{position:absolute;right:13px;top:13px;background:#ff8046;color:#201709;border-radius:25px;padding:5px 13px;font-size:13px;font-weight:700}
+.info{padding:18px;display:flex;flex-direction:column;flex:1}h3{font-size:21px}.info p,.muted{color:#70695f;font-size:15px;line-height:1.7}.info p{margin:6px 0 20px}.info .line{margin-top:auto;font-size:20px}
+.add{background:#211f19;color:white;font:24px Arial;border:0}.add:hover{color:black}
+#story{background:#ede6d9}#story img{width:47%;border-radius:22px}#story .wrap{gap:7%}#story p{line-height:2;margin:18px 0}footer{padding:30px 0}footer span{color:#ded7cc;font-size:14px}
+dialog{background:#fcf8ef;color:inherit;border:none;border-radius:22px;width:min(94%,480px);padding:24px;max-height:90dvh}
+dialog::backdrop{background:#100f0b99;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:28px}dialog .round{border:1px solid #d9d1c4;background:white;width:34px;height:34px;font-size:20px}
+.item{padding:16px 0;border-bottom:1px solid #e5ded2;font-size:15px}.item img{width:56px;height:58px;object-fit:cover;border-radius:10px}
+.item div:first-of-type{flex:1}.item .line{gap:8px}.total{margin:18px 0;font-size:20px}dialog .btn{width:100%;margin-top:15px}
+textarea,input{width:100%;background:white;border:1px solid #d9d1c4;border-radius:10px;padding:10px;margin:7px 0 12px}textarea{resize:vertical}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#171714;color:white;border-radius:30px;padding:12px 22px;white-space:nowrap;box-shadow:0 5px 25px #0003}
+#mobile{display:none}button:focus-visible,a:focus-visible{outline:3px solid #cd6236}
+@media(max-width:980px){#grid{grid-template-columns:repeat(2,1fr)}.menuhead{flex-direction:column;align-items:start}.hero p{max-width:340px}nav{gap:18px}}
+@media(max-width:700px){
+.wrap{width:91%}header .wrap{height:65px}.brand{font-size:32px}.brand svg{width:27px}#bag{margin-right:auto;font-size:14px;padding:7px 11px}
+#mobile{display:grid;place-items:center}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#171714;padding:20px;justify-content:center}nav.open{display:flex}
+.hero .wrap{height:550px;justify-content:start;padding-top:36px}.hero>img{width:100%;height:68%;top:auto;object-position:center 55%}
+.hero:after{background:linear-gradient(#141411 33%,#141411de 40%,#14141155 62%,transparent 75%,#090705bc)}
+h1{font-size:52px;margin:14px 0 21px}.hero p{font-size:15px;margin-bottom:18px;max-width:280px}.hero .btn{font-size:15px;padding:10px 18px}
+.controls{bottom:18px}section{padding:32px 0}h2{font-size:31px}.tabs{flex-wrap:wrap;gap:3px;width:100%;justify-content:space-between}.tabs button{font-size:13px;padding:7px 6px}
+#grid{gap:12px;margin-top:20px}.info{padding:12px}.info p{font-size:13px}.info .line,h3{font-size:16px}.add{width:33px;height:33px}
+.tag{top:8px;right:8px;font-size:11px}#story .wrap,footer .wrap{flex-direction:column}#story img{width:100%}dialog{padding:16px}.item{gap:7px}
+}
+@media(max-width:380px){#grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<body id="home">
+<header><div class="wrap line">
+<a class="brand" href="#home"><svg viewBox="0 0 38 48" style="fill:#ff783e;stroke:none"><path d="M20 0Q23 10 11 20Q8 22 8 14C-7 34 6 45 16 46Q9 39 20 26Q19 32 24 36Q28 41 23 46C44 40 37 20 30 15Q32 23 27 25Q30 9 20 0"/></svg>سُمّاق</a>
+<nav><a href="#home" class="active">الرئيسية</a><a href="#menu">قائمة الطعام</a><a href="#story">حكايتنا</a></nav>
+<button id="bag" class="btn"><svg viewBox="0 0 24 24"><path d="M5 7h14l2 14H3L5 7ZM9 9V5a3 3 0 0 1 6 0v4"/></svg>سلّتي <span id="count">0</span></button>
+<button id="mobile" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main>
+<div class="hero"><img id="heroPhoto" src="images/3.jpg" alt="مشاوي سُمّاق">
+<div class="wrap"><small>مطبخ ومشاوي سُمّاق</small>
+<h1>نكهة الشواء<em>على أصولها</em></h1>
+<p>تتبيلة من بلادنا، جمر هادي، ولقمة بتجمعنا.</p>
+<a class="btn" href="#menu">تصفّح المنيو <svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a>
+<div class="controls"><button class="round" aria-label="الطبق التالي" id="next"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="round" aria-label="الطبق السابق" id="prev"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><strong id="caption" aria-live="polite">مشاوي سُمّاق</strong></div>
+</div></div>
+<section class="wrap" id="menu"><div class="line menuhead"><h2>قائمة الطعام<b>.</b></h2><div class="tabs"></div></div><div id="grid"></div></section>
+<section id="story"><div class="wrap line"><div><h2>حكاية سُمّاق<b>.</b></h2><p>في بيتنا، أوّل ما تفوح ريحة الفحم، الكلّ بيقرّب على السفرة. واحد يقطّع السلطة، والثاني يجهّز الخبز، وآخر لمسة دايمًا رشّة سمّاق. من هاللمّة أخدنا اسمنا وفكرة مطبخنا.</p><strong>كل يوم من ١٢ الظهر حتى ١١ بالليل</strong></div><img src="images/10.jpg" alt="صالة المطعم" loading="lazy"></div></section>
+</main><footer><div class="wrap line"><a href="#home" class="brand">سُمّاق</a><a href="#home">العودة للأعلى ↑</a></div></footer>
+<dialog aria-labelledby="heading"><div class="line"><h2 id="heading">سلّة الطلبات</h2><button class="round" aria-label="إغلاق" id="closeBag">×</button></div><div id="items"></div>
+<div id="checkout"><div class="line total"><strong>المجموع</strong><strong id="total"></strong></div>
+<label>ملاحظات للمطبخ<textarea id="notes" rows="2" maxlength="300" placeholder="مثلاً، بدون بصل"></textarea></label>
+<p class="muted" id="hint"></p><button class="btn" id="order">معاينة طلب واتساب</button>
+<div id="preview" hidden><textarea id="message" readonly rows="6" aria-label="نص الطلب"></textarea><button class="btn" id="copy">نسخ الطلب</button></div>
+</div></dialog><div id="notice" role="status" hidden></div>
+<script src="app.js"></script></body></html>
